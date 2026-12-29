@@ -57,8 +57,9 @@ body{
 .top-no{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--faint);white-space:nowrap}
 
 .hero{padding:30px 4px 0;text-align:left}
-.eyebrow{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--teal);text-transform:uppercase}
-.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--teal-deep);flex:0 0 auto}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:9.6px;font-weight:600;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;white-space:nowrap}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--teal-deep);flex:0 0 auto}
+.nw{white-space:nowrap}
 h1{font-weight:400;font-size:37px;line-height:1.24;letter-spacing:.005em;color:var(--ivory-hi);margin-top:14px;text-shadow:0 0 28px rgba(16,30,44,.6)}
 h1 .t-ko{font-family:var(--serif-ko);letter-spacing:.02em}
 h1 .t-en{font-family:var(--serif-en)}
@@ -66,7 +67,7 @@ h1 .t-ko,h1 .t-en{display:block}
 .lede{margin-top:13px;font-size:14px;line-height:1.78;color:var(--soft);letter-spacing:.005em;max-width:370px;word-break:keep-all}
 .rule{height:2px;margin:22px 2px 0;border-radius:2px;background:linear-gradient(90deg,#1F6E69 0%,#3E8D86 26%,#B99653 62%,#C98258 100%);opacity:.9}
 
-.count{display:flex;align-items:center;gap:10px;margin:18px 2px 0;padding:10px 13px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(10,16,24,.42)}
+.count{display:flex;align-items:center;gap:10px;margin:18px 2px 0;padding:10px 13px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(9,15,23,.72)}
 .dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--teal);flex:0 0 auto}
 .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--teal);opacity:0;animation:ping 1.5s ease-out infinite}
 .count-body{flex:1;min-width:0}
@@ -84,7 +85,7 @@ body.is-en .opts{flex-direction:column-reverse}
   position:relative;display:block;text-decoration:none;color:inherit;
   padding:17px 16px 15px;border-radius:18px;
   border:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(246,242,230,.065),rgba(246,242,230,.03));
+  background:linear-gradient(180deg,rgba(22,35,50,.93),rgba(12,21,32,.95));
   box-shadow:0 10px 30px -18px rgba(0,0,0,.8);
   transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease;
   -webkit-tap-highlight-color:transparent;
@@ -296,7 +297,7 @@ html[data-lang="en"] h1 .t-ko{display:none}
     <a class="opt opt--ko" href="https://litt.ly/threefoldcharts" data-choice="ko" rel="noopener">
       <span class="badge"><span class="t-ko">추천 · 내 언어</span><span class="t-en">For you</span></span>
       <span class="chip">KOREAN · 한국어</span>
-      <h2>🇰🇷 한국어 — 7,900원 얼리버드 (정가 29,000원)</h2>
+      <h2>🇰🇷 한국어 — 7,900원 얼리버드 <span class="nw">(정가 29,000원)</span></h2>
       <ul>
         <li>사주 · 자미두수 · 서양 점성술 3체계 맞춤 리포트 (약 50~60쪽 PDF)</li>
         <li>선착순 30명 얼리버드 · 1회 구매 · 정기결제 없음</li>
@@ -309,7 +310,7 @@ html[data-lang="en"] h1 .t-ko{display:none}
     <a class="opt opt--en" href="https://payhip.com/b/7WX2k" data-choice="en" rel="noopener">
       <span class="badge">For you</span>
       <span class="chip">ENGLISH · US · UK</span>
-      <h2>🇺🇸🇬🇧 English — $9 Early Bird (Reg. $19)</h2>
+      <h2>🇺🇸🇬🇧 English — $9 Early Bird <span class="nw">(Reg. $19)</span></h2>
       <ul>
         <li>Personalized Saju, Zi Wei Dou Shu &amp; Western Astrology report (50–60-page PDF)</li>
         <li>Early Bird $9 · Regular $19 · one-time purchase</li>
@@ -375,7 +376,7 @@ html[data-lang="en"] h1 .t-ko{display:none}
   var textEl = document.getElementById("count-text");
   var fillEl = document.getElementById("fill");
   var stayBtn = document.getElementById("stay");
-  var raf = null, start = 0, stopped = false;
+  var raf = null, start = null, stopped = false;
 
   function setCount(ko, en) {
     textEl.innerHTML = '<span class="t-ko">' + ko + '</span><span class="t-en">' + en + '</span>';
@@ -401,7 +402,7 @@ html[data-lang="en"] h1 .t-ko{display:none}
 
   function frame(now) {
     if (stopped) return;
-    if (!start) start = now;
+    if (start === null) start = now;
     var elapsed = now - start;
     var p = Math.min(1, elapsed / WAIT_MS);
     var remain = Math.max(0, (WAIT_MS - elapsed) / 1000).toFixed(1);
