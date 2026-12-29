@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Threefold Charts — 한국어 / English</title>
+<meta name="description" content="Threefold Charts: Your Birth Chart, Read Three Ways. Saju, Zi Wei Dou Shu & Western astrology — 한국어 / English.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0C1622">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Threefold Charts">
+<meta property="og:title" content="Threefold Charts — Your Birth Chart, Read Three Ways">
+<meta property="og:description" content="Personalized Saju, Zi Wei Dou Shu & Western Astrology report. 한국어 · English">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1721'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23EDE7D6' stroke-opacity='.55' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' transform='rotate(-25 32 32)' fill='none' stroke='%23EDE7D6' stroke-opacity='.5' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' transform='rotate(55 32 32)' fill='none' stroke='%23EDE7D6' stroke-opacity='.4' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23D99569'/%3E%3Ccircle cx='54' cy='24' r='3.4' fill='%23F2ECDB'/%3E%3Ccircle cx='10' cy='39' r='3.4' fill='%238FC6BE'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#101C27;
+  --ivory:#F2EFE4;
+  --ivory-hi:#F8F6EE;
+  --teal:#8FC6BE;
+  --teal-deep:#1F6E69;
+  --gold:#C9A25E;
+  --terra:#D99569;
+  --line:rgba(237,231,214,.14);
+  --soft:rgba(242,239,228,.70);
+  --faint:rgba(242,239,228,.46);
+  --serif-en: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --serif-ko: "AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  --mono: "SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:var(--sans);
+  color:var(--ivory);
+  background:
+    radial-gradient(120% 78% at 66% 8%, #213449 0%, #15222F 36%, #0C1622 66%, #070D15 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{
+  position:relative;z-index:1;
+  max-width:440px;margin:0 auto;
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;
+  padding:calc(26px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));
+}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 0}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.emblem{width:34px;height:34px;flex:0 0 auto}
+.wordmark{font-family:var(--serif-en);font-size:12.5px;letter-spacing:.3em;color:rgba(242,239,228,.86);font-weight:600;white-space:nowrap}
+.top-no{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--faint);white-space:nowrap}
+
+.hero{padding:30px 4px 0;text-align:left}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--teal);text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--teal-deep);flex:0 0 auto}
+h1{font-weight:400;font-size:37px;line-height:1.24;letter-spacing:.005em;color:var(--ivory-hi);margin-top:14px;text-shadow:0 0 28px rgba(16,30,44,.6)}
+h1 .t-ko{font-family:var(--serif-ko);letter-spacing:.02em}
+h1 .t-en{font-family:var(--serif-en)}
+h1 .t-ko,h1 .t-en{display:block}
+.lede{margin-top:13px;font-size:14px;line-height:1.78;color:var(--soft);letter-spacing:.005em;max-width:370px;word-break:keep-all}
+.rule{height:2px;margin:22px 2px 0;border-radius:2px;background:linear-gradient(90deg,#1F6E69 0%,#3E8D86 26%,#B99653 62%,#C98258 100%);opacity:.9}
+
+.count{display:flex;align-items:center;gap:10px;margin:18px 2px 0;padding:10px 13px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(10,16,24,.42)}
+.dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--teal);flex:0 0 auto}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--teal);opacity:0;animation:ping 1.5s ease-out infinite}
+.count-body{flex:1;min-width:0}
+.count-text{display:block;font-size:12.5px;line-height:1.5;color:rgba(242,239,228,.86);letter-spacing:.01em}
+.track{height:3px;margin-top:8px;border-radius:3px;background:rgba(237,231,214,.12);overflow:hidden}
+#fill{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,#3E8D86,#8FC6BE 55%,#C9A25E)}
+body.noauto .count{padding-bottom:11px}
+body.noauto .dot{background:var(--faint)}
+body.noauto .dot::after{animation:none}
+body.noauto .track{display:none}
+
+.opts{display:flex;flex-direction:column;gap:13px;margin-top:16px}
+body.is-en .opts{flex-direction:column-reverse}
+.opt{
+  position:relative;display:block;text-decoration:none;color:inherit;
+  padding:17px 16px 15px;border-radius:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(246,242,230,.065),rgba(246,242,230,.03));
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.8);
+  transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.opt:active{transform:scale(.985)}
+.badge{display:none;position:absolute;top:-10px;right:14px;align-items:center;gap:6px;height:21px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.opt--ko .badge{background:#1F6E69;color:#EAF6F3;box-shadow:0 0 0 1px rgba(143,198,190,.45)}
+.opt--en .badge{background:#B99653;color:#1A1408;box-shadow:0 0 0 1px rgba(230,205,152,.5)}
+body.is-ko .opt--ko .badge{display:inline-flex}
+body.is-en .opt--en .badge{display:inline-flex}
+body.is-ko .opt--ko{border-color:rgba(143,198,190,.58);box-shadow:0 0 0 1px rgba(143,198,190,.22) inset,0 14px 34px -18px rgba(31,110,105,.9)}
+body.is-en .opt--en{border-color:rgba(201,162,94,.62);box-shadow:0 0 0 1px rgba(201,162,94,.22) inset,0 14px 34px -18px rgba(185,150,83,.85)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.opt--ko .chip{color:var(--teal)}
+.opt--en .chip{color:#DCC08A}
+.opt h2{margin-top:8px;font-size:17.5px;line-height:1.4;font-weight:700;color:var(--ivory-hi);letter-spacing:.005em;word-break:keep-all}
+.opt--en h2{font-family:var(--serif-en);font-weight:600;letter-spacing:.005em;font-size:18px}
+.opt ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.opt li{position:relative;padding-left:13px;font-size:12.8px;line-height:1.55;color:var(--soft);word-break:keep-all}
+.opt li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--teal-deep)}
+.opt--en li::before{background:#B99653}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;height:48px;border-radius:12px;font-size:14.5px;font-weight:700;letter-spacing:.01em}
+.opt--ko .cta{background:linear-gradient(180deg,#2B817B,#1F6E69);color:#F4FBF9;box-shadow:0 6px 18px -10px rgba(31,110,105,.9)}
+.opt--en .cta{background:linear-gradient(180deg,#F7F3E8,#EDE7D6);color:#13202B;box-shadow:0 6px 18px -10px rgba(237,231,214,.55)}
+.cta .arrow{font-family:var(--sans);font-weight:400}
+.url{margin-top:9px;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--faint)}
+
+.stay-row{display:flex;justify-content:center;margin-top:14px}
+.stay{
+  appearance:none;border:1px solid var(--line);background:rgba(10,16,24,.35);
+  color:rgba(242,239,228,.78);font-family:var(--sans);font-size:12.5px;letter-spacing:.01em;
+  min-height:42px;padding:0 16px;border-radius:999px;cursor:pointer;
+  transition:border-color .2s ease,color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.stay:hover,.stay:focus-visible{border-color:rgba(143,198,190,.5);color:var(--ivory-hi);outline:none}
+body.noauto .stay-row{display:none}
+body.cancelled .stay-row{display:none}
+
+.foot{margin-top:auto;padding:24px 4px 0;font-size:10.8px;line-height:1.65;color:rgba(242,239,228,.42);letter-spacing:.01em}
+.foot .disclaimer{border-top:1px solid rgba(237,231,214,.1);padding-top:12px}
+.foot .copy{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:rgba(242,239,228,.32)}
+
+/* language switching of shared copy */
+html[data-lang="ko"] .t-en{display:none}
+html[data-lang="en"] .t-ko{display:none}
+h1 .t-ko,h1 .t-en{display:block}
+html[data-lang="ko"] h1 .t-en{display:none}
+html[data-lang="en"] h1 .t-ko{display:none}
+
+@keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero,.count,.opts,.stay-row{animation:rise .5s ease both}
+.count{animation-delay:.05s}.opts{animation-delay:.1s}.stay-row{animation-delay:.16s}
+@media (prefers-reduced-motion:reduce){.hero,.count,.opts,.stay-row{animation:none}.dot::after{animation:none}}
+@media (min-width:440px){ h1{font-size:40px} .wrap{padding-left:24px;padding-right:24px} }
+@media (max-height:700px){ .hero{padding-top:20px} h1{font-size:32px} .rule{margin-top:16px} .count{margin-top:14px} }
+</style>
+</head>
+<body class="is-en">
+<svg class="bg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="halo"><stop offset="0" stop-color="#EFE9D8" stop-opacity=".7"/><stop offset="1" stop-color="#EFE9D8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3E8D86" stop-opacity=".20"/><stop offset="1" stop-color="#3E8D86" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="195" cy="104" r="190" fill="url(#glow)"/>
+  <g>
+      <ellipse cx="195" cy="104" rx="300" ry="112" transform="rotate(-20 195 104)" fill="none" stroke="#EDE7D6" stroke-opacity="0.2" stroke-width=".9"/>
+      <ellipse cx="195" cy="104" rx="300" ry="112" transform="rotate(42 195 104)" fill="none" stroke="#EDE7D6" stroke-opacity="0.17" stroke-width=".9"/>
+      <ellipse cx="195" cy="104" rx="300" ry="112" transform="rotate(98 195 104)" fill="none" stroke="#EDE7D6" stroke-opacity="0.14" stroke-width=".9"/>
+      <circle cx="195" cy="104" r="56" fill="none" stroke="#EDE7D6" stroke-opacity=".12" stroke-width=".9"/>
+      <circle cx="195" cy="104" r="150" fill="none" stroke="#EDE7D6" stroke-opacity=".08" stroke-width=".9"/>
+  </g>
+  <g>
+      <circle cx="265.4" cy="675.6" r="1.0" fill="#EDE7D6" opacity="0.18"/>
+      <circle cx="184.6" cy="574.3" r="0.6" fill="#EDE7D6" opacity="0.53"/>
+      <circle cx="11.9" cy="414.8" r="0.5" fill="#EDE7D6" opacity="0.4"/>
+      <circle cx="384.6" cy="312.0" r="1.3" fill="#EDE7D6" opacity="0.4"/>
+      <circle cx="262.5" cy="674.7" r="0.9" fill="#EDE7D6" opacity="0.34"/>
+      <circle cx="34.7" cy="63.1" r="1.3" fill="#EDE7D6" opacity="0.28"/>
+      <circle cx="172.8" cy="468.5" r="0.6" fill="#EDE7D6" opacity="0.52"/>
+      <circle cx="233.4" cy="543.6" r="0.9" fill="#EDE7D6" opacity="0.15"/>
+      <circle cx="208.7" cy="322.4" r="1.0" fill="#EDE7D6" opacity="0.53"/>
+      <circle cx="194.9" cy="676.7" r="0.9" fill="#EDE7D6" opacity="0.5"/>
+      <circle cx="146.5" cy="182.7" r="0.6" fill="#EDE7D6" opacity="0.45"/>
+      <circle cx="99.0" cy="115.7" r="0.8" fill="#EDE7D6" opacity="0.37"/>
+      <circle cx="46.8" cy="139.4" r="1.3" fill="#EDE7D6" opacity="0.45"/>
+      <circle cx="54.6" cy="288.4" r="1.0" fill="#EDE7D6" opacity="0.16"/>
+      <circle cx="22.1" cy="252.2" r="0.9" fill="#EDE7D6" opacity="0.32"/>
+      <circle cx="166.1" cy="325.6" r="0.6" fill="#EDE7D6" opacity="0.4"/>
+      <circle cx="211.8" cy="730.7" r="0.7" fill="#EDE7D6" opacity="0.15"/>
+      <circle cx="203.5" cy="672.6" r="0.5" fill="#EDE7D6" opacity="0.31"/>
+      <circle cx="87.3" cy="250.7" r="0.8" fill="#EDE7D6" opacity="0.11"/>
+      <circle cx="36.0" cy="562.2" r="0.9" fill="#EDE7D6" opacity="0.15"/>
+      <circle cx="196.1" cy="468.4" r="1.15" fill="#EDE7D6" opacity="0.44"/>
+      <circle cx="124.7" cy="495.1" r="0.8" fill="#EDE7D6" opacity="0.21"/>
+      <circle cx="249.1" cy="370.7" r="1.3" fill="#EDE7D6" opacity="0.31"/>
+      <circle cx="324.5" cy="730.0" r="0.8" fill="#EDE7D6" opacity="0.46"/>
+      <circle cx="88.2" cy="557.8" r="1.15" fill="#EDE7D6" opacity="0.36"/>
+      <circle cx="298.8" cy="608.7" r="0.5" fill="#EDE7D6" opacity="0.37"/>
+      <circle cx="43.0" cy="275.3" r="0.5" fill="#EDE7D6" opacity="0.45"/>
+      <circle cx="179.7" cy="348.3" r="1.3" fill="#EDE7D6" opacity="0.15"/>
+      <circle cx="72.3" cy="697.7" r="0.8" fill="#EDE7D6" opacity="0.28"/>
+      <circle cx="214.5" cy="333.1" r="1.3" fill="#EDE7D6" opacity="0.24"/>
+      <circle cx="83.7" cy="238.9" r="0.5" fill="#EDE7D6" opacity="0.4"/>
+      <circle cx="209.7" cy="432.8" r="1.0" fill="#EDE7D6" opacity="0.25"/>
+      <circle cx="364.4" cy="818.5" r="0.6" fill="#EDE7D6" opacity="0.37"/>
+      <circle cx="229.8" cy="643.7" r="0.6" fill="#EDE7D6" opacity="0.15"/>
+      <circle cx="146.2" cy="232.5" r="0.8" fill="#EDE7D6" opacity="0.11"/>
+      <circle cx="265.8" cy="475.7" r="0.5" fill="#EDE7D6" opacity="0.3"/>
+      <circle cx="308.9" cy="229.8" r="0.6" fill="#EDE7D6" opacity="0.48"/>
+      <circle cx="209.0" cy="769.0" r="0.5" fill="#EDE7D6" opacity="0.41"/>
+      <circle cx="250.6" cy="131.2" r="1.0" fill="#EDE7D6" opacity="0.16"/>
+      <circle cx="34.7" cy="403.0" r="1.3" fill="#EDE7D6" opacity="0.31"/>
+      <circle cx="85.4" cy="101.2" r="0.5" fill="#EDE7D6" opacity="0.49"/>
+      <circle cx="269.6" cy="87.9" r="1.0" fill="#EDE7D6" opacity="0.33"/>
+      <circle cx="239.1" cy="171.3" r="1.0" fill="#EDE7D6" opacity="0.23"/>
+      <circle cx="111.7" cy="125.9" r="0.9" fill="#EDE7D6" opacity="0.25"/>
+      <circle cx="144.4" cy="388.3" r="0.6" fill="#EDE7D6" opacity="0.16"/>
+      <circle cx="307.9" cy="458.5" r="1.3" fill="#EDE7D6" opacity="0.11"/>
+      <circle cx="6.3" cy="419.8" r="0.6" fill="#EDE7D6" opacity="0.18"/>
+      <circle cx="347.7" cy="598.8" r="0.7" fill="#EDE7D6" opacity="0.45"/>
+      <circle cx="368.2" cy="337.4" r="1.0" fill="#EDE7D6" opacity="0.42"/>
+      <circle cx="258.8" cy="110.4" r="1.15" fill="#EDE7D6" opacity="0.25"/>
+      <circle cx="386.0" cy="378.1" r="1.15" fill="#EDE7D6" opacity="0.15"/>
+      <circle cx="0.9" cy="13.7" r="0.9" fill="#EDE7D6" opacity="0.44"/>
+      <circle cx="18.2" cy="105.0" r="0.5" fill="#EDE7D6" opacity="0.33"/>
+      <circle cx="242.5" cy="155.1" r="1.0" fill="#EDE7D6" opacity="0.31"/>
+      <circle cx="178.6" cy="278.8" r="1.15" fill="#EDE7D6" opacity="0.2"/>
+      <circle cx="371.2" cy="164.5" r="1.15" fill="#EDE7D6" opacity="0.4"/>
+      <circle cx="389.6" cy="696.2" r="0.7" fill="#EDE7D6" opacity="0.51"/>
+      <circle cx="7.2" cy="108.4" r="0.5" fill="#EDE7D6" opacity="0.13"/>
+      <circle cx="343.1" cy="583.9" r="0.8" fill="#EDE7D6" opacity="0.23"/>
+      <circle cx="237.5" cy="170.2" r="1.15" fill="#EDE7D6" opacity="0.25"/>
+      <circle cx="248.6" cy="131.0" r="0.6" fill="#EDE7D6" opacity="0.34"/>
+      <circle cx="93.6" cy="765.7" r="0.6" fill="#EDE7D6" opacity="0.27"/>
+      <circle cx="279.2" cy="685.0" r="0.6" fill="#EDE7D6" opacity="0.16"/>
+      <circle cx="326.8" cy="788.5" r="0.5" fill="#EDE7D6" opacity="0.44"/>
+      <circle cx="51.3" cy="251.3" r="0.9" fill="#EDE7D6" opacity="0.26"/>
+      <circle cx="202.0" cy="64.3" r="0.6" fill="#EDE7D6" opacity="0.35"/>
+      <circle cx="89.3" cy="737.3" r="1.3" fill="#EDE7D6" opacity="0.27"/>
+      <circle cx="170.0" cy="46.2" r="1.3" fill="#EDE7D6" opacity="0.18"/>
+      <circle cx="100.3" cy="289.9" r="1.0" fill="#EDE7D6" opacity="0.14"/>
+      <circle cx="58.9" cy="573.7" r="0.6" fill="#EDE7D6" opacity="0.18"/>
+      <circle cx="332.8" cy="687.3" r="0.8" fill="#EDE7D6" opacity="0.19"/>
+      <circle cx="273.5" cy="359.5" r="0.9" fill="#EDE7D6" opacity="0.4"/>
+      <circle cx="333.2" cy="105.1" r="0.8" fill="#EDE7D6" opacity="0.28"/>
+      <circle cx="299.4" cy="831.0" r="0.6" fill="#EDE7D6" opacity="0.23"/>
+      <circle cx="382.2" cy="504.6" r="0.6" fill="#EDE7D6" opacity="0.17"/>
+      <circle cx="85.0" cy="497.8" r="0.5" fill="#EDE7D6" opacity="0.33"/>
+      <circle cx="10.2" cy="135.2" r="0.7" fill="#EDE7D6" opacity="0.55"/>
+      <circle cx="60.5" cy="59.8" r="0.9" fill="#EDE7D6" opacity="0.37"/>
+      <circle cx="52" cy="88" r="7" fill="url(#halo)" opacity=".55"/><circle cx="52" cy="88" r="1.7" fill="#F2ECDB" opacity=".9"/><path d="M47 88H57M52 83V93" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+      <circle cx="318" cy="132" r="7" fill="url(#halo)" opacity=".55"/><circle cx="318" cy="132" r="1.9" fill="#F2ECDB" opacity=".9"/><path d="M313 132H323M318 127V137" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+      <circle cx="86" cy="318" r="7" fill="url(#halo)" opacity=".55"/><circle cx="86" cy="318" r="1.6" fill="#F2ECDB" opacity=".9"/><path d="M81 318H91M86 313V323" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+      <circle cx="300" cy="398" r="7" fill="url(#halo)" opacity=".55"/><circle cx="300" cy="398" r="1.8" fill="#F2ECDB" opacity=".9"/><path d="M295 398H305M300 393V403" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+      <circle cx="40" cy="560" r="7" fill="url(#halo)" opacity=".55"/><circle cx="40" cy="560" r="1.5" fill="#F2ECDB" opacity=".9"/><path d="M35 560H45M40 555V565" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+      <circle cx="338" cy="640" r="7" fill="url(#halo)" opacity=".55"/><circle cx="338" cy="640" r="1.7" fill="#F2ECDB" opacity=".9"/><path d="M333 640H343M338 635V645" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+      <circle cx="250" cy="742" r="7" fill="url(#halo)" opacity=".55"/><circle cx="250" cy="742" r="1.5" fill="#F2ECDB" opacity=".9"/><path d="M245 742H255M250 737V747" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+      <circle cx="110" cy="760" r="7" fill="url(#halo)" opacity=".55"/><circle cx="110" cy="760" r="1.6" fill="#F2ECDB" opacity=".9"/><path d="M105 760H115M110 755V765" stroke="#F2ECDB" stroke-opacity=".28" stroke-width=".7"/>
+  </g>
+</svg>
+
+<main class="wrap">
+  <header class="top">
+    <span class="brand"><svg class="emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30.2" stroke="#EDE7D6" stroke-opacity=".55" stroke-width="1"/>
+        <circle cx="32" cy="32" r="26.5" stroke="#EDE7D6" stroke-opacity=".16" stroke-width=".7"/>
+        <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(-25 32 32)" stroke="#EDE7D6" stroke-opacity=".42" stroke-width=".8"/>
+        <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(55 32 32)" stroke="#EDE7D6" stroke-opacity=".34" stroke-width=".8"/>
+        <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(95 32 32)" stroke="#EDE7D6" stroke-opacity=".3" stroke-width=".8"/>
+        <circle cx="32" cy="32" r="2.7" fill="#D99569"/>
+        <circle cx="56.6" cy="24" r="2.3" fill="#F2ECDB"/>
+        <circle cx="7.4" cy="40.1" r="2.3" fill="#8FC6BE"/>
+        <circle cx="34.9" cy="55.7" r="2.3" fill="#C9A25E"/>
+      </svg><span class="wordmark">THREEFOLD CHARTS</span></span>
+    <span class="top-no">PDF REPORT</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">
+      <span class="t-ko">사주 · 자미두수 · 서양 점성술</span>
+      <span class="t-en">Saju · Zi Wei Dou Shu · Western Astrology</span>
+    </p>
+    <h1>
+      <span class="t-ko">세 가지 시선,<br>하나의 나</span>
+      <span class="t-en">Your Birth Chart,<br>Read Three Ways</span>
+    </h1>
+    <p class="lede">
+      <span class="t-ko">세 전통이 똑같이 가리키는 점과 서로 다르게 말하는 지점을, 출처 표와 함께 정리한 맞춤 PDF 리포트입니다.</span>
+      <span class="t-en">A personalized PDF report that reads your birth chart three ways — where the traditions agree, where they differ, and the source behind every insight.</span>
+    </p>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="count" role="status" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="count-body">
+      <span class="count-text" id="count-text">
+        <span class="t-ko">한국어 페이지로 이동할 준비 중…</span>
+        <span class="t-en">Finding your language…</span>
+      </span>
+      <span class="track" aria-hidden="true"><i id="fill"></i></span>
+    </span>
+  </div>
+
+  <nav class="opts" aria-label="Choose language / 언어 선택">
+    <a class="opt opt--ko" href="https://litt.ly/threefoldcharts" data-choice="ko" rel="noopener">
+      <span class="badge"><span class="t-ko">추천 · 내 언어</span><span class="t-en">For you</span></span>
+      <span class="chip">KOREAN · 한국어</span>
+      <h2>🇰🇷 한국어 — 7,900원 얼리버드 (정가 29,000원)</h2>
+      <ul>
+        <li>사주 · 자미두수 · 서양 점성술 3체계 맞춤 리포트 (약 50~60쪽 PDF)</li>
+        <li>선착순 30명 얼리버드 · 1회 구매 · 정기결제 없음</li>
+        <li>출생 정보 확인 후 30분 이내 발송</li>
+      </ul>
+      <span class="cta">한국어 페이지로 이동 <span class="arrow" aria-hidden="true">→</span></span>
+      <span class="url">litt.ly/threefoldcharts</span>
+    </a>
+
+    <a class="opt opt--en" href="https://payhip.com/b/7WX2k" data-choice="en" rel="noopener">
+      <span class="badge">For you</span>
+      <span class="chip">ENGLISH · US · UK</span>
+      <h2>🇺🇸🇬🇧 English — $9 Early Bird (Reg. $19)</h2>
+      <ul>
+        <li>Personalized Saju, Zi Wei Dou Shu &amp; Western Astrology report (50–60-page PDF)</li>
+        <li>Early Bird $9 · Regular $19 · one-time purchase</li>
+        <li>Delivered within 24 hours after you submit your birth info</li>
+      </ul>
+      <span class="cta">Continue in English <span class="arrow" aria-hidden="true">→</span></span>
+      <span class="url">payhip.com/b/7WX2k</span>
+    </a>
+  </nav>
+
+  <div class="stay-row">
+    <button class="stay" id="stay" type="button">
+      <span class="t-ko">자동 이동 취소 · Stay on this page</span>
+      <span class="t-en">Stay on this page · 자동 이동 취소</span>
+    </button>
+  </div>
+
+  <footer class="foot">
+    <p class="disclaimer">
+      <span class="t-ko">이 리포트는 자기 이해와 성찰·재미를 위한 자료이며, 미래를 단정하거나 의학·법률·재무적 조언을 대신하지 않습니다.</span>
+      <span class="t-en">For reflection and entertainment only. This report does not predict the future or replace medical, legal or financial advice.</span>
+    </p>
+    <p class="copy"><span>© THREEFOLD CHARTS</span><span>KO / EN</span></p>
+  </footer>
+</main>
+
+<noscript>
+  <style>.count{display:none}.stay-row{display:none}</style>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+  var TARGET = { ko: "https://litt.ly/threefoldcharts", en: "https://payhip.com/b/7WX2k" };
+  var WAIT_MS = 1500;
+
+  var params = new URLSearchParams(window.location.search);
+  var langParam = (params.get("lang") || "").toLowerCase().split("-")[0];
+  var stay = params.get("stay") === "1" || params.get("stay") === "true";
+
+  function detectLang() {
+    var langs = [];
+    try {
+      if (navigator.languages && navigator.languages.length) langs = Array.prototype.slice.call(navigator.languages);
+      else if (navigator.language) langs = [navigator.language];
+    } catch (e) {}
+    var prefersKo = false;
+    for (var i = 0; i < langs.length; i++) {
+      if (String(langs[i]).toLowerCase().indexOf("ko") === 0) { prefersKo = true; break; }
+    }
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    return (prefersKo || tz === "Asia/Seoul") ? "ko" : "en";
+  }
+
+  var lang = (langParam === "ko" || langParam === "en") ? langParam : detectLang();
+  var root = document.documentElement;
+  root.setAttribute("data-lang", lang);
+  root.setAttribute("lang", lang);
+  document.body.classList.remove("is-en", "is-ko");
+  document.body.classList.add("is-" + lang);
+
+  var textEl = document.getElementById("count-text");
+  var fillEl = document.getElementById("fill");
+  var stayBtn = document.getElementById("stay");
+  var raf = null, start = 0, stopped = false;
+
+  function setCount(ko, en) {
+    textEl.innerHTML = '<span class="t-ko">' + ko + '</span><span class="t-en">' + en + '</span>';
+  }
+
+  if (stay) {
+    document.body.classList.add("noauto");
+    setCount("자동 이동이 꺼져 있습니다. 아래에서 언어를 선택하세요.",
+             "Auto-redirect is off. Choose a language below.");
+    if (fillEl) fillEl.style.width = "0%";
+    return;
+  }
+
+  // A specific ?lang= is an explicit choice: go there right away.
+  if (langParam === "ko" || langParam === "en") {
+    setCount("", "");
+    window.location.replace(TARGET[lang]);
+    return;
+  }
+
+  var destKo = "한국어 페이지로 이동합니다";
+  var destEn = "Taking you to the English page";
+
+  function frame(now) {
+    if (stopped) return;
+    if (!start) start = now;
+    var elapsed = now - start;
+    var p = Math.min(1, elapsed / WAIT_MS);
+    var remain = Math.max(0, (WAIT_MS - elapsed) / 1000).toFixed(1);
+    if (fillEl) fillEl.style.width = (p * 100).toFixed(1) + "%";
+    if (lang === "ko") setCount(remain + "초 후 " + destKo, "");
+    else setCount("", destEn + " in " + remain + "s");
+    if (p >= 1) {
+      stopped = true;
+      window.location.replace(TARGET[lang]);
+      return;
+    }
+    raf = window.requestAnimationFrame(frame);
+  }
+  raf = window.requestAnimationFrame(frame);
+
+  function cancel() {
+    if (stopped) return;
+    stopped = true;
+    if (raf) window.cancelAnimationFrame(raf);
+    document.body.classList.add("cancelled");
+    if (fillEl) fillEl.style.width = "0%";
+    setCount("자동 이동을 멈췄습니다. 위에서 언어를 선택하세요.",
+             "Auto-redirect stopped. Choose a language above.");
+  }
+  if (stayBtn) stayBtn.addEventListener("click", cancel);
+
+  // If the visitor taps a card during the countdown, stop our timer and let the link work.
+  var opts = document.querySelectorAll(".opt");
+  for (var j = 0; j < opts.length; j++) {
+    opts[j].addEventListener("click", function () {
+      stopped = true;
+      if (raf) window.cancelAnimationFrame(raf);
+    });
+  }
+})();
+</script>
+</body>
+</html>
